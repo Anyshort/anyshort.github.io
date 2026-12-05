@@ -1,0 +1,59 @@
+function identifyDevice() {
+  const userAgent = navigator.userAgent || '';
+  const ipad = /iPad/i.test(userAgent)
+    || (/Macintosh/i.test(userAgent) && navigator.maxTouchPoints > 1);
+  const ios = ipad || /iPhone|iPod/i.test(userAgent);
+  const android = /Android/i.test(userAgent) || navigator.userAgentData?.platform === 'Android';
+  const phone = navigator.userAgentData?.mobile === true || /Mobile|iPhone|iPod|Windows Phone/i.test(userAgent);
+  const tablet = ipad || /Tablet|Kindle|Silk|PlayBook/i.test(userAgent) || (android && !phone);
+  return { desktop: !(ios || android || tablet || phone), tablet, ios };
+}
+
+function showVisitorPage(gate) {
+  const page = document.querySelector('#mobile-page');
+  const content = page.content.cloneNode(true);
+  const fallback = content.querySelector('#hero-fallback');
+  const images = content.querySelectorAll('.hero-picture, .art img');
+
+  for (const image of images) {
+    const onError = () => {
+      if (image.classList.contains('hero-picture')) {
+        image.hidden = true;
+        fallback.hidden = false;
+      } else {
+        image.classList.add('image-missing');
+      }
+    };
+    image.addEventListener('error', onError);
+  }
+
+  for (const button of content.querySelectorAll('.arrow')) {
+    const strip = button.closest('section').querySelector('.strip');
+    button.addEventListener('click', () => {
+      const reduceMotion = matchMedia('(prefers-reduced-motion: reduce)').matches;
+      strip.scrollBy({ left: strip.clientWidth * 0.84, behavior: reduceMotion ? 'auto' : 'smooth' });
+    });
+  }
+
+  gate.replaceWith(content);
+  page.remove();
+}
+
+const gate = document.querySelector('#device-gate');
+const settings = gate.dataset;
+const device = identifyDevice();
+
+if (settings.blockF12 === 'true') {
+  window.addEventListener('keydown', (event) => {
+    if (event.key === 'F12' || event.code === 'F12') event.preventDefault();
+  }, { capture: true });
+}
+
+const blocked = (device.desktop && settings.blockDesktop === 'true')
+  || (device.tablet && settings.blockTablet === 'true')
+  || (device.ios && settings.blockIos === 'true');
+if (!blocked) {
+  showVisitorPage(gate);
+} else if (!device.desktop) {
+  document.querySelector('#device-copy').textContent = 'Veuillez ouvrir cette page sur un appareil compatible. Merci !';
+}
