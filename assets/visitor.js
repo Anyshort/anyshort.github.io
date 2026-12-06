@@ -71,6 +71,9 @@ document.documentElement.dataset.visitDevice = device.desktop ? 'desktop' : devi
 document.documentElement.dataset.visitAllowed = String(!blocked);
 if (!blocked) {
   showVisitorPage(gate);
-} else if (!device.desktop) {
-  document.querySelector('#device-copy').textContent = 'Veuillez ouvrir cette page sur un appareil compatible. Merci !';
+} else {
+  document.title = document.querySelector('#device-title').textContent;
+  if (!device.desktop) {
+    document.querySelector('#device-copy').textContent = 'Veuillez ouvrir cette page sur un appareil compatible. Merci !';
+  }
 }
