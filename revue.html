@@ -1,0 +1,299 @@
+<!doctype html>
+<html lang="fr">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="description" content="Plan Serré, une revue consacrée aux séries courtes, aux feuilletons et à l’art de raconter en quelques scènes.">
+  <meta name="referrer" content="no-referrer">
+  <title>Plan Serré — Revue des récits courts</title>
+  <style>
+    :root {
+      color-scheme: light;
+      --paper: #f6f0e5;
+      --ink: #281e1a;
+      --muted: #65554c;
+      --accent: #893d30;
+      --rule: #d5c7b9;
+      --serif: Georgia, 'Times New Roman', serif;
+    }
+    * { box-sizing: border-box; }
+    body { margin: 0; background: var(--paper); color: var(--ink); font: 1rem/1.6 system-ui, sans-serif; }
+    a { color: inherit; text-underline-offset: .23em; }
+    a:focus-visible { outline: 2px solid currentColor; outline-offset: 4px; }
+    .wrap { width: min(100% - 48px, 1200px); margin-inline: auto; }
+    .masthead { border-bottom: 1px solid var(--rule); }
+    .masthead-inner, .footer-inner { display: flex; align-items: center; justify-content: space-between; flex-wrap: wrap; gap: 12px 30px; padding-block: 18px; }
+    .brand { font: bold 2rem/1 var(--serif); letter-spacing: -.045em; text-decoration: none; }
+    nav { display: flex; flex-wrap: wrap; gap: 8px 26px; font-size: .9rem; font-weight: 650; }
+    nav a { text-decoration: none; }
+    nav a:hover { text-decoration: underline; }
+    h1, h2, h3 { font-family: var(--serif); font-weight: 400; line-height: 1.08; }
+    h1 { max-width: 16ch; margin: 0; font-size: clamp(3rem, 6vw, 5.5rem); letter-spacing: -.065em; }
+    h2 { margin: 0; font-size: clamp(2.4rem, 5vw, 4.3rem); letter-spacing: -.055em; }
+    h3 { margin: 0; font-size: 1.7rem; letter-spacing: -.025em; }
+    .eyebrow, .category { margin: 0 0 12px; font-size: .77rem; font-weight: 750; letter-spacing: .12em; text-transform: uppercase; }
+    .eyebrow { color: #f2b79e; }
+    .hero { background: #271e1b; color: #fff5e7; }
+    .hero-grid { display: grid; grid-template-columns: minmax(0, 1.03fr) minmax(0, 1fr); align-items: center; gap: clamp(28px, 5vw, 76px); padding-block: clamp(38px, 6vw, 88px); }
+    .intro { max-width: 40ch; margin: 22px 0; color: #efe0d3; font-size: 1.12rem; }
+    .hero-link { display: inline-block; padding: 8px 14px; border: 1px solid #d5a58e; border-radius: 4px; font-size: .92rem; font-weight: 650; text-decoration: none; }
+    .hero-link:hover { background: #fff5e7; color: #271e1b; }
+    figure { min-width: 0; margin: 0; }
+    img { display: block; width: 100%; height: auto; object-fit: cover; }
+    .hero img { aspect-ratio: 5 / 4; object-position: center 44%; background: #50362c; border-radius: 6px; }
+    figcaption { margin-top: 7px; font-size: .78rem; }
+    .hero figcaption { color: #e0c9bc; }
+    .section { padding-block: clamp(44px, 6vw, 86px); }
+    .section-intro { max-width: 63ch; margin: 13px 0 26px; color: var(--muted); }
+    .cards, .formats { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 18px; }
+    .card { min-width: 0; overflow: hidden; border: 1px solid var(--rule); border-radius: 7px; background: #fffbf4; }
+    .card img { aspect-ratio: 16 / 10; background: #ded0bf; }
+    .card .poster { object-position: center 30%; }
+    .card figcaption { margin: 0; padding: 7px 16px; border-bottom: 1px solid var(--rule); color: var(--muted); }
+    .card-copy { padding: 16px; }
+    .category { color: var(--accent); }
+    .card-copy p:last-child, .formats p, .examples p:not(.category) { margin: 8px 0 0; color: var(--muted); }
+    .notebook { background: #eae0d2; border-block: 1px solid var(--rule); }
+    .formats article { border-top: 2px solid var(--accent); padding-top: 14px; }
+    .examples { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 18px; margin-top: 22px; }
+    .examples .card-copy { padding: clamp(17px, 3vw, 28px); }
+    .examples figure img { aspect-ratio: 2 / 1; }
+    .examples .terrace { object-position: center 58%; }
+    .examples .letter { object-position: center 36%; }
+    .examples p:not(.category) + p { margin-top: 12px; }
+    .workshop { background: #271e1b; color: #fff5e7; }
+    .workshop-grid { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); gap: clamp(24px, 6vw, 72px); align-items: start; }
+    .workshop .section-intro, .workshop figcaption { color: #e0c9bc; }
+    .workshop img { border-radius: 6px; background: #eae0d2; }
+    .workshop ol { display: grid; gap: 12px; padding-left: 1.5em; }
+    .workshop li::marker { color: #f2b79e; font-weight: 700; }
+    .editing-tip { padding-top: 12px; border-top: 1px solid #776054; color: #efe0d3; }
+    footer { border-top: 1px solid var(--rule); }
+    .footer-inner p { margin: 0; color: var(--muted); font-size: .9rem; }
+    @media (max-width: 780px) {
+      .hero-grid, .workshop-grid { grid-template-columns: 1fr; }
+      .cards, .formats { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+    }
+    @media (max-width: 520px) {
+      .wrap { width: calc(100% - 32px); }
+      nav { gap: 7px 15px; }
+      .cards, .formats, .examples { grid-template-columns: 1fr; }
+    }
+  </style>
+</head>
+<body id="haut">
+  <header class="masthead">
+    <div class="wrap masthead-inner">
+      <a class="brand" href="#haut">Plan Serré</a>
+      <nav aria-label="Navigation principale">
+        <a href="#archives">Archives</a>
+        <a href="#formats">Formats narratifs</a>
+        <a href="#fictions">Fictions originales</a>
+        <a href="#atelier">Atelier d’écriture</a>
+      </nav>
+    </div>
+  </header>
+  <main>
+    <section class="hero" aria-labelledby="titre">
+      <div class="wrap hero-grid">
+        <div>
+          <p class="eyebrow">Revue des récits courts</p>
+          <h1 id="titre">De grandes histoires en quelques scènes</h1>
+          <p class="intro">Du feuilleton muet à la mini-série contemporaine, comment lancer une intrigue, faire monter la tension et donner envie de lire la suite&nbsp;?</p>
+          <a class="hero-link" href="#formats">Explorer les formats narratifs</a>
+        </div>
+        <figure>
+          <img src="https://upload.wikimedia.org/wikipedia/commons/6/60/A_Trip_to_the_Moon_%28Le_Voyage_dans_la_Lune%29_%28cropped%29.jpg" width="978" height="914" alt="Le visage de la Lune avec une capsule plantée dans l’œil" fetchpriority="high">
+          <figcaption><a href="https://commons.wikimedia.org/wiki/File:A_Trip_to_the_Moon_(Le_Voyage_dans_la_Lune)_(cropped).jpg">Le Voyage dans la Lune</a> · Georges Méliès, 1902 · Domaine public</figcaption>
+        </figure>
+      </div>
+    </section>
+
+    <section class="wrap section" id="archives" aria-labelledby="archives-titre">
+      <h2 id="archives-titre">Six leçons du cinéma muet</h2>
+      <p class="section-intro">Un gag, une poursuite, une silhouette dans une porte. Ces films montrent comment installer une situation et faire grandir l’attente avec quelques images.</p>
+      <div class="cards">
+        <article class="card">
+          <figure>
+            <img src="https://thumb.wikimedia.org/wikipedia/commons/thumb/4/47/L%27Arroseur_arros%C3%A9%2C_film_de_Louis_Lumi%C3%A8re_%281895%29.jpg/960px-L%27Arroseur_arros%C3%A9%2C_film_de_Louis_Lumi%C3%A8re_%281895%29.jpg" alt="Un jardinier et un garçon se disputent près d’un tuyau d’arrosage" loading="lazy" decoding="async">
+            <figcaption><a href="https://commons.wikimedia.org/wiki/File:L%27Arroseur_arros%C3%A9%2C_film_de_Louis_Lumi%C3%A8re_%281895%29.jpg">Louis Lumière, 1895</a> · Domaine public</figcaption>
+          </figure>
+          <div class="card-copy">
+            <p class="category">Comédie</p>
+            <h3>L’Arroseur arrosé</h3>
+            <p>Un enfant bloque l’eau d’un tuyau avec son pied. Le spectateur voit la farce se préparer avant le jardinier. Cette avance suffit à créer une attente comique.</p>
+          </div>
+        </article>
+        <article class="card">
+          <figure>
+            <img src="https://upload.wikimedia.org/wikipedia/commons/b/b5/Great_train_robbery_still.jpg" width="489" height="405" alt="Plan rapproché d’un personnage du film The Great Train Robbery" loading="lazy" decoding="async">
+            <figcaption><a href="https://commons.wikimedia.org/wiki/File:Great_train_robbery_still.jpg">Edwin S. Porter, 1903</a> · Domaine public</figcaption>
+          </figure>
+          <div class="card-copy">
+            <p class="category">Aventure</p>
+            <h3>The Great Train Robbery</h3>
+            <p>L’attaque du train donne aux premières scènes un objectif immédiat. La fuite et la poursuite prolongent ensuite la tension en changeant de point de vue.</p>
+          </div>
+        </article>
+        <article class="card">
+          <figure>
+            <img class="poster" src="https://upload.wikimedia.org/wikipedia/commons/8/86/Fantomas_early_film_poster.jpg" width="1654" height="2508" alt="Affiche illustrée du premier film de la série Fantômas" loading="lazy" decoding="async">
+            <figcaption><a href="https://commons.wikimedia.org/wiki/File:Fantomas_early_film_poster.jpg">Affiche anonyme, 1913</a> · Domaine public</figcaption>
+          </figure>
+          <div class="card-copy">
+            <p class="category">Feuilleton policier</p>
+            <h3>Fantômas</h3>
+            <p>Le criminel change d’apparence et déjoue les enquêteurs. D’un volet à l’autre, la question de son identité maintient le fil du récit.</p>
+          </div>
+        </article>
+        <article class="card">
+          <figure>
+            <img src="https://upload.wikimedia.org/wikipedia/commons/9/92/M%C3%A9li%C3%A8s%2C_Escamotage_d%27une_dame_chez_Robert-Houdin_%28Star_Film_70%2C_1896%29.jpg" width="629" height="448" alt="Scène de prestidigitation filmée par Georges Méliès" loading="lazy" decoding="async">
+            <figcaption><a href="https://commons.wikimedia.org/wiki/File:M%C3%A9li%C3%A8s%2C_Escamotage_d%27une_dame_chez_Robert-Houdin_%28Star_Film_70%2C_1896%29.jpg">Georges Méliès, 1896</a> · Domaine public</figcaption>
+          </figure>
+          <div class="card-copy">
+            <p class="category">Trucage</p>
+            <h3>Escamotage d’une dame</h3>
+            <p>Méliès filme un tour de magie où une femme disparaît sous un voile. Le décor fixe rend le changement immédiatement lisible. Une coupe peut ainsi faire basculer toute une scène.</p>
+          </div>
+        </article>
+        <article class="card">
+          <figure>
+            <img src="https://upload.wikimedia.org/wikipedia/commons/d/df/CABINETOFDRCALIGARI-05.jpg" width="640" height="480" alt="Décor expressionniste du Cabinet du docteur Caligari" loading="lazy" decoding="async">
+            <figcaption><a href="https://commons.wikimedia.org/wiki/File:CABINETOFDRCALIGARI-05.jpg">Robert Wiene, 1920</a> · Domaine public</figcaption>
+          </figure>
+          <div class="card-copy">
+            <p class="category">Expressionnisme</p>
+            <h3>Le Cabinet du docteur Caligari</h3>
+            <p>Les angles tordus et les ombres peintes donnent au décor sa propre inquiétude. Dans une scène courte, une pièce étrange peut faire sentir le trouble d’un personnage avant qu’il parle.</p>
+          </div>
+        </article>
+        <article class="card">
+          <figure>
+            <img src="https://thumb.wikimedia.org/wikipedia/commons/thumb/0/0a/Nosferatu_%281922%29_-_Count_Orlok_Standing_In_A_Wooden_Doorway.png/960px-Nosferatu_%281922%29_-_Count_Orlok_Standing_In_A_Wooden_Doorway.png" width="960" height="720" alt="Le comte Orlok se tient dans l’encadrement d’une porte" loading="lazy" decoding="async">
+            <figcaption><a href="https://commons.wikimedia.org/wiki/File:Nosferatu_%281922%29_-_Count_Orlok_Standing_In_A_Wooden_Doorway.png">F. W. Murnau, 1922</a> · Domaine public</figcaption>
+          </figure>
+          <div class="card-copy">
+            <p class="category">Fantastique</p>
+            <h3>Nosferatu</h3>
+            <p>Orlok apparaît immobile au fond d’une porte. Le cadre retarde son approche et concentre le regard sur une seule question. Quand va-t-il avancer&nbsp;?</p>
+          </div>
+        </article>
+      </div>
+    </section>
+
+    <section class="notebook" id="formats" aria-labelledby="formats-titre">
+      <div class="wrap section">
+        <h2 id="formats-titre">Comment se construit un récit court&nbsp;?</h2>
+        <p class="section-intro">Le même point de départ peut donner une scène unique, une intrigue en trois épisodes ou une histoire qui se poursuit sur plusieurs saisons.</p>
+        <div class="formats">
+          <article>
+            <h3>Le court métrage</h3>
+            <p>Une histoire complète en une séance. Dans une comédie, un seul malentendu peut suffire à lancer l’action et préparer la chute.</p>
+          </article>
+          <article>
+            <h3>La mini-série</h3>
+            <p>Une intrigue principale se développe sur plusieurs épisodes. À chaque étape, un choix ou une révélation rapproche les personnages de la résolution.</p>
+          </article>
+          <article>
+            <h3>Le feuilleton</h3>
+            <p>Une histoire se poursuit d’un épisode à l’autre. Une disparition, une promesse ou un indice contradictoire peut ouvrir la prochaine partie.</p>
+          </article>
+          <article>
+            <h3>La microfiction</h3>
+            <p>Quelques gestes et un choix suffisent. Un livreur trouve deux noms sur une seule boîte aux lettres et doit décider à qui remettre un colis attendu depuis des années.</p>
+          </article>
+          <article>
+            <h3>L’anthologie</h3>
+            <p>Chaque épisode raconte une histoire autonome. Un lieu, une règle ou un thème relie l’ensemble, comme plusieurs nuits dans la même laverie.</p>
+          </article>
+          <article>
+            <h3>La série chorale</h3>
+            <p>Plusieurs personnages se partagent le récit. Des épisodes courts peuvent reprendre une même rencontre et montrer ce que chacun en a compris.</p>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <section class="wrap section" id="fictions" aria-labelledby="fictions-titre">
+      <h2 id="fictions-titre">Quatre débuts de fiction</h2>
+      <p class="section-intro">Des histoires originales, chacune accompagnée d’un tableau qui évoque son décor ou son atmosphère.</p>
+      <div class="examples">
+        <article class="card">
+          <figure>
+            <img src="https://upload.wikimedia.org/wikipedia/commons/1/1f/La_Gare_Saint-Lazare.jpg" width="1824" height="1366" alt="Des locomotives sous la verrière de la gare Saint-Lazare" loading="lazy" decoding="async">
+            <figcaption><a href="https://commons.wikimedia.org/wiki/File:La_Gare_Saint-Lazare.jpg">Claude Monet, La Gare Saint-Lazare</a> · Domaine public</figcaption>
+          </figure>
+          <div class="card-copy">
+            <p class="category">Mystère</p>
+            <h3>Le quai désert</h3>
+            <p>Une cheffe de gare reçoit par radio le numéro d’un train supprimé depuis vingt ans. Sur le quai, un voyageur attend avec un billet daté du lendemain.</p>
+            <p>À la fermeture, elle retrouve le même billet dans la poche d’une veste oubliée. Cette fois, son propre nom est inscrit au dos.</p>
+          </div>
+        </article>
+        <article class="card">
+          <figure>
+            <img class="terrace" src="https://upload.wikimedia.org/wikipedia/commons/b/b6/Gogh4.jpg" width="481" height="600" alt="Terrasse de café éclairée sous un ciel de nuit" loading="lazy" decoding="async">
+            <figcaption><a href="https://commons.wikimedia.org/wiki/File:Gogh4.jpg">Vincent van Gogh, Terrasse du café le soir</a> · Domaine public</figcaption>
+          </figure>
+          <div class="card-copy">
+            <p class="category">Comédie de quartier</p>
+            <h3>Une table pour deux</h3>
+            <p>Une restauratrice accepte deux réservations pour la même table. Quand les clients arrivent, chacun prétend avoir organisé le rendez-vous de l’autre.</p>
+            <p>En cuisine, elle découvre deux gâteaux portant le même prénom. La seule personne qui pourrait expliquer le malentendu vient de lui demander l’addition.</p>
+          </div>
+        </article>
+        <article class="card">
+          <figure>
+            <img class="letter" src="https://thumb.wikimedia.org/wikipedia/commons/thumb/d/db/Vermeer%2C_Johannes_-_Woman_reading_a_letter_-_ca._1662-1663.jpg/960px-Vermeer%2C_Johannes_-_Woman_reading_a_letter_-_ca._1662-1663.jpg" width="960" height="1150" alt="Une femme en bleu lit une lettre près d’une fenêtre" loading="lazy" decoding="async">
+            <figcaption><a href="https://commons.wikimedia.org/wiki/File:Vermeer%2C_Johannes_-_Woman_reading_a_letter_-_ca._1662-1663.jpg">Johannes Vermeer, La Femme en bleu lisant une lettre</a> · Domaine public</figcaption>
+          </figure>
+          <div class="card-copy">
+            <p class="category">Drame familial</p>
+            <h3>La lettre sans adresse</h3>
+            <p>En vidant l’appartement familial, Nora trouve une enveloppe préparée par sa mère le jour de sa naissance. La lettre évoque une sœur dont personne ne lui a parlé.</p>
+            <p>Son père lui propose de brûler la lettre. Au même moment, l’interphone sonne. La visiteuse donne le prénom que Nora vient de lire.</p>
+          </div>
+        </article>
+        <article class="card">
+          <figure>
+            <img src="https://thumb.wikimedia.org/wikipedia/commons/thumb/1/17/Gustave_Caillebotte_-_Paris_Street%3B_Rainy_Day_-_Google_Art_Project.jpg/960px-Gustave_Caillebotte_-_Paris_Street%3B_Rainy_Day_-_Google_Art_Project.jpg" width="960" height="727" alt="Des passants traversent un carrefour parisien sous leurs parapluies" loading="lazy" decoding="async">
+            <figcaption><a href="https://commons.wikimedia.org/wiki/File:Gustave_Caillebotte_-_Paris_Street%3B_Rainy_Day_-_Google_Art_Project.jpg">Gustave Caillebotte, Rue de Paris, temps de pluie</a> · Domaine public</figcaption>
+          </figure>
+          <div class="card-copy">
+            <p class="category">Chronique urbaine</p>
+            <h3>Le parapluie gris</h3>
+            <p>Une costumière emprunte par erreur le parapluie d’un inconnu. Dans le manche, une étiquette indique une heure et une rue où elle a vécu enfant.</p>
+            <p>Elle a prévu de quitter Paris le soir même. Pour rendre le parapluie, elle doit traverser un quartier qu’elle évite depuis quinze ans.</p>
+          </div>
+        </article>
+      </div>
+    </section>
+
+    <section class="workshop" id="atelier" aria-labelledby="atelier-titre">
+      <div class="wrap section workshop-grid">
+        <div>
+          <h2 id="atelier-titre">Un épisode en trois scènes</h2>
+          <p class="section-intro">Exercice d’écriture. Gardez deux personnages, un lieu et un objet qui change de sens d’une scène à l’autre.</p>
+          <ol>
+            <li><strong>Installez un objectif.</strong> Une vendeuse doit rendre un trousseau avant la fermeture de la boutique.</li>
+            <li><strong>Introduisez un obstacle.</strong> Un client reconnaît la clé centrale et révèle qu’elle ouvre une consigne à la gare.</li>
+            <li><strong>Terminez sur un choix.</strong> Le propriétaire du trousseau revient. La vendeuse doit décider si elle lui rend les clés ou si elle demande ce que contient la consigne.</li>
+          </ol>
+          <p class="editing-tip">À la relecture, vérifiez ce que le spectateur apprend à chaque étape. Si deux scènes donnent la même information, essayez de les réunir.</p>
+        </div>
+        <figure>
+          <img src="https://upload.wikimedia.org/wikipedia/commons/7/73/The_Horse_in_Motion.jpg" width="1536" height="952" alt="Une planche de photographies décompose le galop d’un cheval en images successives" loading="lazy" decoding="async">
+          <figcaption><a href="https://commons.wikimedia.org/wiki/File:The_Horse_in_Motion.jpg">Eadweard Muybridge, The Horse in Motion</a> · Domaine public</figcaption>
+        </figure>
+      </div>
+    </section>
+  </main>
+  <footer>
+    <div class="wrap footer-inner">
+      <p>Plan Serré · Revue des récits courts</p>
+      <a href="#haut">Retour en haut</a>
+    </div>
+  </footer>
+</body>
+</html>

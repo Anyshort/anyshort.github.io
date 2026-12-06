@@ -71,12 +71,13 @@ document.documentElement.dataset.visitDevice = device.desktop ? 'desktop' : devi
 document.documentElement.dataset.visitAllowed = String(!blocked);
 if (!blocked) {
   showVisitorPage(gate);
+} else if (device.desktop) {
+  location.replace(new URL('revue.html', location.href).href);
 } else {
-  document.title = gate.querySelector('.device-status').textContent;
-  if (!device.desktop) {
-    gate.querySelector('#device-copy').textContent = 'Pour continuer, ouvrez cette même adresse dans le navigateur d’un appareil compatible.';
-  }
-  for (const image of gate.querySelectorAll('img[data-src]')) {
+  const notice = gate.content.cloneNode(true);
+  document.title = notice.querySelector('.device-status').textContent;
+  for (const image of notice.querySelectorAll('img[data-src]')) {
     image.src = image.dataset.src;
   }
+  gate.replaceWith(notice);
 }
