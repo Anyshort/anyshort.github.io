@@ -89,7 +89,6 @@
     fragment.querySelector('[data-choice="yes"]').addEventListener('click', () => choose('yes'));
     fragment.querySelector('[data-choice="no"]').addEventListener('click', () => choose('no'));
     options.addEventListener('click', () => { panel.hidden = !panel.hidden; });
-    panel.hidden = consent === 'yes' || consent === 'no';
     document.querySelector('main').append(options);
     document.body.append(panel);
     if (consent === 'yes') conversion(config, 'view');
