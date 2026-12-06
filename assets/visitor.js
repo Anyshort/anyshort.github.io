@@ -35,6 +35,21 @@ function showVisitorPage(gate) {
     });
   }
 
+  const downloadStatus = content.querySelector('#download-status');
+  let downloadStatusTimer;
+  function clearDownloadStatus() {
+    clearTimeout(downloadStatusTimer);
+    downloadStatus.textContent = '';
+  }
+  for (const link of content.querySelectorAll('a.cover-link, a.tile, a#download')) {
+    link.addEventListener('click', () => {
+      clearTimeout(downloadStatusTimer);
+      downloadStatus.textContent = 'Ouverture du lien de téléchargement…';
+      downloadStatusTimer = setTimeout(clearDownloadStatus, 5000);
+    });
+  }
+  window.addEventListener('pageshow', clearDownloadStatus);
+
   gate.replaceWith(content);
   page.remove();
 }
