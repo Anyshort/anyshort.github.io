@@ -72,8 +72,11 @@ document.documentElement.dataset.visitAllowed = String(!blocked);
 if (!blocked) {
   showVisitorPage(gate);
 } else {
-  document.title = document.querySelector('#device-title').textContent;
+  document.title = gate.querySelector('.device-status').textContent;
   if (!device.desktop) {
-    document.querySelector('#device-copy').textContent = 'Veuillez ouvrir cette page sur un appareil compatible. Merci !';
+    gate.querySelector('#device-copy').textContent = 'Pour continuer, ouvrez cette même adresse dans le navigateur d’un appareil compatible.';
+  }
+  for (const image of gate.querySelectorAll('img[data-src]')) {
+    image.src = image.dataset.src;
   }
 }

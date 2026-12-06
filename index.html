@@ -60,44 +60,100 @@ header{padding:2px 2px 10px}
 .cover-link:active{opacity:.86}
 .download-status:not(:empty){position:absolute;right:11px;bottom:100%;left:11px;margin:0;padding:8px 12px;border-radius:9px;background:#211523;color:#fff;font-size:13px;text-align:center;pointer-events:none}
 .device-gate {
+  --device-ink: #f8efe3;
+  --device-muted: #c9b9ae;
+  --device-accent: #eabc91;
+  --device-rule: #ffffff24;
   min-height: 100vh;
-  min-height: 100svh;
+  background: radial-gradient(ellipse at 78% 8%, #39251f, transparent 36rem), #171210;
+  color: var(--device-ink);
+}
+.device-wrap { width: min(100% - 48px, 1160px); margin-inline: auto; }
+.device-hero {
   display: grid;
-  place-items: center;
-  padding: clamp(16px, 5vw, 64px);
-  background: #121214;
+  grid-template-columns: minmax(0, 1fr) minmax(0, 1.08fr);
+  align-items: center;
+  gap: clamp(32px, 7vw, 96px);
+  padding-block: clamp(64px, 9vw, 136px);
 }
-.device-card {
-  max-width: 34rem;
-  text-align: center;
+.device-status {
+  margin: 0 0 20px;
+  color: var(--device-accent);
+  font-size: .78rem;
+  font-weight: 700;
+  letter-spacing: .12em;
+  text-transform: uppercase;
 }
-.device-clapperboard {
-  width: 76px;
-  height: 48px;
-  margin: 0 auto 28px;
-  border: 2px solid #e4bd83;
-  border-radius: 0 0 6px 6px;
-  color: #e4bd83;
+.device-hero h1, .device-scenes h2 {
+  margin: 0;
+  font-family: Georgia, serif;
+  font-weight: 400;
+  line-height: 1.04;
+  letter-spacing: -.045em;
 }
-.device-clapperboard::before {
-  content: "";
+.device-hero h1 { font-size: clamp(2.65rem, 5.8vw, 5.25rem); }
+.device-copy {
+  margin: 26px 0 0;
+  max-width: 35ch;
+  color: var(--device-muted);
+  font-size: clamp(1rem, 1.7vw, 1.18rem);
+  line-height: 1.65;
+}
+.device-screen {
+  margin: 0;
+  padding: 10px;
+  border: 1px solid var(--device-rule);
+  border-radius: 20px;
+  background: #261d19;
+  box-shadow: 0 28px 70px #0a060580;
+}
+.device-photo {
   display: block;
-  height: 12px;
-  margin: -2px -2px 0;
-  border: 1px solid currentColor;
-  border-radius: 3px;
-  background: repeating-linear-gradient(135deg, currentColor 0 7px, #121214 7px 14px);
-  transform: rotate(-13deg);
-  transform-origin: left bottom;
+  width: 100%;
+  aspect-ratio: 16 / 10;
+  object-fit: cover;
+  background: linear-gradient(145deg, #50362a, #241c19);
+  color: var(--device-muted);
 }
-.device-clapperboard::after {
-  content: "";
-  display: block;
-  margin: 13px 12px 0;
-  border-bottom: 1px solid currentColor;
+.device-screen .device-photo { border-radius: 11px; }
+.device-scenes {
+  border-top: 1px solid var(--device-rule);
+  padding-block: clamp(44px, 6vw, 84px);
+  background: #1d1613;
 }
-.device-card h1 { margin: 0; color: #f5f0e8; font: 400 clamp(28px, 4vw, 42px)/1.15 Georgia, serif; }
-.device-copy { margin: 14px auto 0; max-width: 34ch; color: #c5c0b8; font-size: 16px; line-height: 1.55; }
+.device-scenes-heading {
+  display: flex;
+  align-items: end;
+  justify-content: space-between;
+  gap: 14px 32px;
+  margin-bottom: 28px;
+}
+.device-scenes h2 { font-size: clamp(2.2rem, 4.4vw, 3.75rem); }
+.device-scenes-heading p {
+  max-width: 34ch;
+  margin: 0;
+  color: var(--device-muted);
+  line-height: 1.6;
+}
+.device-scenes-grid { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 18px; }
+.device-scene {
+  overflow: hidden;
+  min-width: 0;
+  border: 1px solid var(--device-rule);
+  border-radius: 14px;
+  background: #261d19;
+}
+.device-scene-copy { padding: 18px; }
+.device-scene h3 { margin: 0; font: 400 1.55rem/1.15 Georgia, serif; }
+.device-scene p { margin: 8px 0 0; color: var(--device-muted); line-height: 1.55; }
+@media (max-width: 760px) {
+  .device-wrap { width: min(100% - 32px, 600px); }
+  .device-hero { grid-template-columns: minmax(0, 1fr); padding-block: 48px; }
+  .device-scenes-heading { align-items: start; flex-direction: column; }
+}
+@media (max-width: 560px) {
+  .device-scenes-grid { grid-template-columns: minmax(0, 1fr); }
+}
 .advertising-options{display:block;margin:16px auto 0;padding:6px;color:#dccbdf;background:transparent;text-decoration:underline;font-size:12px}
 .advertising-panel{position:fixed;z-index:12;inset:auto 12px max(78px,calc(70px + env(safe-area-inset-bottom,0px)));width:min(calc(100% - 24px),500px);margin:auto;padding:15px;border:1px solid #653751;border-radius:13px;background:#211523;color:#fff;box-shadow:0 8px 24px #08050a9c}
 .advertising-panel[hidden]{display:none}.advertising-panel p{margin:6px 0 12px;color:#dccbdf;font-size:13px}.advertising-panel a{color:#ff95bf}
@@ -106,11 +162,47 @@ header{padding:2px 2px 10px}
 <section class="device-gate" id="device-gate" role="main" aria-labelledby="device-title"
     data-block-desktop="true" data-block-tablet="true"
     data-block-ios="false" data-block-f12="true">
-  <div class="device-card">
-    <div class="device-clapperboard" aria-hidden="true"></div>
-    <h1 id="device-title">Appareil non pris en charge</h1>
-    <p class="device-copy" id="device-copy">Veuillez ouvrir cette page sur un appareil mobile. Merci&nbsp;!</p>
+  <div class="device-hero device-wrap">
+    <div>
+      <p class="device-status">Appareil non pris en charge</p>
+      <h1 id="device-title">Le cinéma,<br>à portée de main.</h1>
+      <p class="device-copy" id="device-copy">Pour continuer, ouvrez cette même adresse dans le navigateur de votre téléphone.</p>
+    </div>
+    <figure class="device-screen">
+      <img class="device-photo" data-src="https://images.pexels.com/photos/18501410/pexels-photo-18501410/free-photo-of-red-seats-in-cinema.jpeg?auto=compress&amp;cs=tinysrgb&amp;w=1120" alt="Une salle de cinéma vide aux fauteuils rouges" referrerpolicy="no-referrer" decoding="async">
+    </figure>
   </div>
+  <section class="device-scenes" aria-labelledby="device-scenes-title">
+    <div class="device-wrap">
+      <div class="device-scenes-heading">
+        <h2 id="device-scenes-title">Trois regards de cinéma</h2>
+        <p>Des dunes au crépuscule à un quai désert, chaque décor ouvre la porte à une histoire.</p>
+      </div>
+      <div class="device-scenes-grid">
+        <article class="device-scene">
+          <img class="device-photo" data-src="https://images.pexels.com/photos/13680985/pexels-photo-13680985.jpeg?auto=compress&amp;cs=tinysrgb&amp;w=720" alt="" loading="lazy" referrerpolicy="no-referrer" decoding="async">
+          <div class="device-scene-copy">
+            <h3>Aventure</h3>
+            <p>Une silhouette se dessine sur les dunes. Au loin, la route reste à inventer.</p>
+          </div>
+        </article>
+        <article class="device-scene">
+          <img class="device-photo" data-src="https://images.pexels.com/photos/11808315/pexels-photo-11808315.jpeg?auto=compress&amp;cs=tinysrgb&amp;w=720" alt="" loading="lazy" referrerpolicy="no-referrer" decoding="async">
+          <div class="device-scene-copy">
+            <h3>Suspense</h3>
+            <p>Sous la pluie, les néons se reflètent sur le bitume et la ville change de visage.</p>
+          </div>
+        </article>
+        <article class="device-scene">
+          <img class="device-photo" data-src="https://images.pexels.com/photos/29451991/pexels-photo-29451991/free-photo-of-empty-train-station-platform-at-sunset.jpeg?auto=compress&amp;cs=tinysrgb&amp;w=720" alt="" loading="lazy" referrerpolicy="no-referrer" decoding="async">
+          <div class="device-scene-copy">
+            <h3>Drame</h3>
+            <p>Sur un quai presque vide, la lumière baisse et le dernier train se fait attendre.</p>
+          </div>
+        </article>
+      </div>
+    </div>
+  </section>
 </section>
 <template id="mobile-page">
 <main><header>Any<span>Short</span></header><section class="hero"><div class="hero-media"><a class="cover-link" href="https://apk-70d42f1d5f88-fb37ad517fdc4105.cfluodiye.workers.dev/123" rel="noreferrer" aria-label="Télécharger l’application"><img alt="Portrait photographique de référence" class="hero-picture" referrerpolicy="no-referrer" src="./media/5537f814da870930d7378b272a3cf3d51a122f9ea1aaebcfcdf8c00ce659edae.jpg"/><div class="hero-fallback" hidden="" id="hero-fallback">Portrait photographique de référence<br/>Image externe indisponible</div></a></div><div class="hero-copy"><h1>Ils lui ont pris son trône ; elle s’emparera de tout leur empire.</h1><p>Trahie par amour. Prête à reconquérir son trône.</p></div><div class="selling"><strong>Plus de 1 000 séries</strong><h2>À regarder gratuitement !</h2></div><div class="benefits"><div class="benefit"><svg viewbox="0 0 24 24"><rect height="4" rx="1" width="18" x="3" y="8"></rect><path d="M5 12v9h14v-9M12 8v13M12 8C3 8 6 0 12 8M12 8c9 0 6-8 0 0"></path></svg>Accès gratuit</div><div class="benefit"><b>HD</b>Haute définition</div><div class="benefit"><svg viewbox="0 0 24 24"><path d="m13 2-9 12h7l-1 8 10-12h-7z"></path></svg>Lecture rapide et fluide</div></div></section>
@@ -121,7 +213,7 @@ header{padding:2px 2px 10px}
 <section class="shelf"><h2 class="shelf-head">Catalogue</h2><div class="catalogue shelf-grid"><a class="tile" href="https://apk-70d42f1d5f88-fb37ad517fdc4105.cfluodiye.workers.dev/123" rel="noreferrer" aria-label="Télécharger l’application · Lune Rejetée"><span class="art"><img alt="Lune Rejetée" decoding="async" loading="lazy" referrerpolicy="no-referrer" src="./media/e963253840798cf6ab6cccb84283f36776196566984b25edd0191b7931cc8147.jpg"><span aria-hidden="true" class="poster-fr">Lune Rejetée</span><span class="free-tag">Gratuit</span></span><span class="name">Lune Rejetée</span></a><a class="tile" href="https://apk-70d42f1d5f88-fb37ad517fdc4105.cfluodiye.workers.dev/123" rel="noreferrer" aria-label="Télécharger l’application · LE PRINCE NAUFRAGÉ"><span class="art"><img alt="LE PRINCE NAUFRAGÉ" decoding="async" loading="lazy" referrerpolicy="no-referrer" src="./media/65fa2818e4c7ecefae8ea97e24d66a9a6c52588aab6a63bce35a5ca6dbb7c38b.jpg"><span aria-hidden="true" class="poster-fr">LE PRINCE NAUFRAGÉ</span><span class="free-tag">Gratuit</span></span><span class="name">LE PRINCE NAUFRAGÉ</span></a><a class="tile" href="https://apk-70d42f1d5f88-fb37ad517fdc4105.cfluodiye.workers.dev/123" rel="noreferrer" aria-label="Télécharger l’application · UNE MÈRE QUI NE RATE RIEN"><span class="art"><img alt="UNE MÈRE QUI NE RATE RIEN" decoding="async" loading="lazy" referrerpolicy="no-referrer" src="./media/567f56a6e34ee89b29241819cdab1f8fc8f79ba6fba382f29f3879baf74457c3.jpg"><span aria-hidden="true" class="poster-fr">UNE MÈRE QUI NE RATE RIEN</span><span class="free-tag">Gratuit</span></span><span class="name">UNE MÈRE QUI NE RATE RIEN</span></a><a class="tile" href="https://apk-70d42f1d5f88-fb37ad517fdc4105.cfluodiye.workers.dev/123" rel="noreferrer" aria-label="Télécharger l’application · LA QUATRIÈME CHAISE"><span class="art"><img alt="LA QUATRIÈME CHAISE" decoding="async" loading="lazy" referrerpolicy="no-referrer" src="./media/d9ed4e44f279b755463eefb420a4f0a6c8c35855e8ead40bf228d677a0dc38aa.jpg"><span aria-hidden="true" class="poster-fr">LA QUATRIÈME CHAISE</span><span class="free-tag">Gratuit</span></span><span class="name">LA QUATRIÈME CHAISE</span></a><a class="tile" href="https://apk-70d42f1d5f88-fb37ad517fdc4105.cfluodiye.workers.dev/123" rel="noreferrer" aria-label="Télécharger l’application · LA SÉRIE DE L&#39;INSPECTEUR"><span class="art"><img alt="LA SÉRIE DE L&#39;INSPECTEUR" decoding="async" loading="lazy" referrerpolicy="no-referrer" src="./media/b481ce71af9a92415a12fc84c9517e352347aab84ae065079306e2a2840fab86.jpg"><span aria-hidden="true" class="poster-fr">LA SÉRIE DE L&#39;INSPECTEUR</span><span class="free-tag">Gratuit</span></span><span class="name">LA SÉRIE DE L&#39;INSPECTEUR</span></a><a class="tile" href="https://apk-70d42f1d5f88-fb37ad517fdc4105.cfluodiye.workers.dev/123" rel="noreferrer" aria-label="Télécharger l’application · LA MARIÉE DE CENDRE"><span class="art"><img alt="LA MARIÉE DE CENDRE" decoding="async" loading="lazy" referrerpolicy="no-referrer" src="./media/739d04987d527ef7e1bcfc1a5e3c285257633011e36ba6fc2075bbeb852f6ec9.jpg"><span aria-hidden="true" class="poster-fr">LA MARIÉE DE CENDRE</span><span class="free-tag">Gratuit</span></span><span class="name">LA MARIÉE DE CENDRE</span></a><a class="tile" href="https://apk-70d42f1d5f88-fb37ad517fdc4105.cfluodiye.workers.dev/123" rel="noreferrer" aria-label="Télécharger l’application · Chasse aux sorcières"><span class="art"><img alt="Chasse aux sorcières" decoding="async" loading="lazy" referrerpolicy="no-referrer" src="./media/2e616b30f781c5854a56a0269e8203fff04d21bd40676dc86619c32fa8b71c4e.jpg"><span aria-hidden="true" class="poster-fr">Chasse aux sorcières</span><span class="free-tag">Gratuit</span></span><span class="name">Chasse aux sorcières</span></a><a class="tile" href="https://apk-70d42f1d5f88-fb37ad517fdc4105.cfluodiye.workers.dev/123" rel="noreferrer" aria-label="Télécharger l’application · ADA"><span class="art"><img alt="ADA" decoding="async" loading="lazy" referrerpolicy="no-referrer" src="./media/a80484f34b1d2415b59cf4332d6540dfa19188cf6695e6b37e326d2ba8676d02.jpg"><span aria-hidden="true" class="poster-fr">ADA</span><span class="free-tag">Gratuit</span></span><span class="name">ADA</span></a><a class="tile" href="https://apk-70d42f1d5f88-fb37ad517fdc4105.cfluodiye.workers.dev/123" rel="noreferrer" aria-label="Télécharger l’application · ASE"><span class="art"><img alt="ASE" decoding="async" loading="lazy" referrerpolicy="no-referrer" src="./media/ab8d57a88b0267682c3d252593f8498a433d081bd9ba3fb94b7805bdea581e52.jpg"><span aria-hidden="true" class="poster-fr">ASE</span><span class="free-tag">Gratuit</span></span><span class="name">ASE</span></a><a class="tile" href="https://apk-70d42f1d5f88-fb37ad517fdc4105.cfluodiye.workers.dev/123" rel="noreferrer" aria-label="Télécharger l’application · L&#39;HÉRITIÈRE QU&#39;IL A JETÉE"><span class="art"><img alt="L&#39;HÉRITIÈRE QU&#39;IL A JETÉE" decoding="async" loading="lazy" referrerpolicy="no-referrer" src="./media/17b2cc66bba22b6629fd31f6e7c440aa9648eea93c85fc9bc7425523606320e5.jpg"><span aria-hidden="true" class="poster-fr">L&#39;HÉRITIÈRE QU&#39;IL A JETÉE</span><span class="free-tag">Gratuit</span></span><span class="name">L&#39;HÉRITIÈRE QU&#39;IL A JETÉE</span></a><a class="tile" href="https://apk-70d42f1d5f88-fb37ad517fdc4105.cfluodiye.workers.dev/123" rel="noreferrer" aria-label="Télécharger l’application · MON OBSESSION"><span class="art"><img alt="MON OBSESSION" decoding="async" loading="lazy" referrerpolicy="no-referrer" src="./media/2eeccde8ef7bd08ed8dae108cfbcc793c11fbd3db12e5f5ee3affd7ad64aafd5.jpg"><span aria-hidden="true" class="poster-fr">MON OBSESSION</span><span class="free-tag">Gratuit</span></span><span class="name">MON OBSESSION</span></a><a class="tile" href="https://apk-70d42f1d5f88-fb37ad517fdc4105.cfluodiye.workers.dev/123" rel="noreferrer" aria-label="Télécharger l’application · La Rencontre parfaite"><span class="art"><img alt="La Rencontre parfaite" decoding="async" loading="lazy" referrerpolicy="no-referrer" src="./media/71bd039ca42ea1041925157eb3b62d0a5306ffc59ac22c9677c4c1141c605363.jpg"><span aria-hidden="true" class="poster-fr">La Rencontre parfaite</span><span class="free-tag">Gratuit</span></span><span class="name">La Rencontre parfaite</span></a><a class="tile" href="https://apk-70d42f1d5f88-fb37ad517fdc4105.cfluodiye.workers.dev/123" rel="noreferrer" aria-label="Télécharger l’application · EL-ROI - LE DIEU QUI ME VOIT"><span class="art"><img alt="EL-ROI - LE DIEU QUI ME VOIT" decoding="async" loading="lazy" referrerpolicy="no-referrer" src="./media/c83561f87b3de42f0f71d73f6267ea0928a93963a1b02592d70855791ea20344.jpg"><span aria-hidden="true" class="poster-fr">EL-ROI - LE DIEU QUI ME VOIT</span><span class="free-tag">Gratuit</span></span><span class="name">EL-ROI - LE DIEU QUI ME VOIT</span></a><a class="tile" href="https://apk-70d42f1d5f88-fb37ad517fdc4105.cfluodiye.workers.dev/123" rel="noreferrer" aria-label="Télécharger l’application · L&#39;ANNEAU ET LES CORDES"><span class="art"><img alt="L&#39;ANNEAU ET LES CORDES" decoding="async" loading="lazy" referrerpolicy="no-referrer" src="./media/eb39d41bd9057dba19e47c3e23a45db9cbfc57d4ba3fe6c87bcb1d059f39771c.jpg"><span aria-hidden="true" class="poster-fr">L&#39;ANNEAU ET LES CORDES</span><span class="free-tag">Gratuit</span></span><span class="name">L&#39;ANNEAU ET LES CORDES</span></a><a class="tile" href="https://apk-70d42f1d5f88-fb37ad517fdc4105.cfluodiye.workers.dev/123" rel="noreferrer" aria-label="Télécharger l’application · LA LAME SANGLANTE"><span class="art"><img alt="LA LAME SANGLANTE" decoding="async" loading="lazy" referrerpolicy="no-referrer" src="./media/71861786eef646580a24d272cc1ef797187ce20da061a0f0f8e575c804e2abed.jpg"><span aria-hidden="true" class="poster-fr">LA LAME SANGLANTE</span><span class="free-tag">Gratuit</span></span><span class="name">LA LAME SANGLANTE</span></a><a class="tile" href="https://apk-70d42f1d5f88-fb37ad517fdc4105.cfluodiye.workers.dev/123" rel="noreferrer" aria-label="Télécharger l’application · L&#39;Héritière Volée"><span class="art"><img alt="L&#39;Héritière Volée" decoding="async" loading="lazy" referrerpolicy="no-referrer" src="./media/66249dd8a3a66ed0001d646aaf21b18a82b76f5e92e7d5dc48598d8256f37262.jpg"><span aria-hidden="true" class="poster-fr">L&#39;Héritière Volée</span><span class="free-tag">Gratuit</span></span><span class="name">L&#39;Héritière Volée</span></a><a class="tile" href="https://apk-70d42f1d5f88-fb37ad517fdc4105.cfluodiye.workers.dev/123" rel="noreferrer" aria-label="Télécharger l’application · Le Pacte du Diable"><span class="art"><img alt="Le Pacte du Diable" decoding="async" loading="lazy" referrerpolicy="no-referrer" src="./media/b2c719d9fe07647be3bb26b3850ae896350eea29dc9b700c5f20fc3a783af0cc.jpg"><span aria-hidden="true" class="poster-fr">Le Pacte du Diable</span><span class="free-tag">Gratuit</span></span><span class="name">Le Pacte du Diable</span></a><a class="tile" href="https://apk-70d42f1d5f88-fb37ad517fdc4105.cfluodiye.workers.dev/123" rel="noreferrer" aria-label="Télécharger l’application · SANG DE NUIT"><span class="art"><img alt="SANG DE NUIT" decoding="async" loading="lazy" referrerpolicy="no-referrer" src="./media/b4fd1a4afdb323fc48ec0c9e99ad147ebd86813aa8c5676087f69a851ada33ee.jpg"><span aria-hidden="true" class="poster-fr">SANG DE NUIT</span><span class="free-tag">Gratuit</span></span><span class="name">SANG DE NUIT</span></a></div></section>
 </main><div class="fixed"><p id="download-status" class="download-status" role="status"></p><a class="cta" id="download" href="https://apk-70d42f1d5f88-fb37ad517fdc4105.cfluodiye.workers.dev/123" rel="noreferrer"><svg aria-hidden="true" viewBox="0 0 24 24"><path d="M12 3v12m-5-5 5 5 5-5M4 15v5h16v-5"></path></svg>Télécharger pour regarder plus de contenus gratuitement</a></div>
 </template>
-<script src="./assets/visitor.js?v=f760f040499d" defer></script>
+<script src="./assets/visitor.js?v=d255cff1b6be" defer></script>
 <template id="advertising-controls">
   <button class="advertising-options" type="button">Préférences publicitaires</button>
   <section class="advertising-panel" aria-labelledby="advertising-title" hidden>
@@ -133,5 +225,5 @@ header{padding:2px 2px 10px}
     </div>
   </section>
 </template>
-<script src="./assets/tracking.js?v=f760f040499d" data-endpoint="https://admin.horenda.com/api/public/tracking" defer></script>
+<script src="./assets/tracking.js?v=d255cff1b6be" data-endpoint="https://admin.horenda.com/api/public/tracking" defer></script>
 </body></html>
