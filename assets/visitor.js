@@ -52,6 +52,8 @@ if (settings.blockF12 === 'true') {
 const blocked = (device.desktop && settings.blockDesktop === 'true')
   || (device.tablet && settings.blockTablet === 'true')
   || (device.ios && settings.blockIos === 'true');
+document.documentElement.dataset.visitDevice = device.desktop ? 'desktop' : device.tablet ? 'tablet' : 'phone';
+document.documentElement.dataset.visitAllowed = String(!blocked);
 if (!blocked) {
   showVisitorPage(gate);
 } else if (!device.desktop) {
