@@ -9,6 +9,32 @@ function identifyDevice() {
   return { desktop: !(ios || android || tablet || phone), tablet, ios };
 }
 
+function prioritizeFirstShelf(hero, firstShelf, downloadBar) {
+  const firstPoster = firstShelf?.querySelector('.art');
+  if (!firstPoster) return;
+
+  const promotions = hero.querySelector('.hero-promotions');
+  const mobileLayout = matchMedia('(max-width: 649px)');
+  const targetPreviewHeight = 80;
+  function updateLayout() {
+    const promotionsBeforeShelf = promotions.parentElement === hero;
+    // Measure the space the first card would have with the original content order.
+    const posterTop = firstPoster.getBoundingClientRect().top + window.scrollY
+      + (promotionsBeforeShelf ? 0 : promotions.getBoundingClientRect().height);
+    const availableHeight = downloadBar.getBoundingClientRect().top - posterTop;
+    const showShelfFirst = mobileLayout.matches && availableHeight < targetPreviewHeight;
+    if (showShelfFirst && promotionsBeforeShelf) firstShelf.after(promotions);
+    if (!showShelfFirst && !promotionsBeforeShelf) hero.append(promotions);
+  }
+
+  const observer = new ResizeObserver(updateLayout);
+  observer.observe(hero);
+  observer.observe(promotions);
+  observer.observe(downloadBar);
+  window.addEventListener('resize', updateLayout);
+  updateLayout();
+}
+
 function showVisitorPage(gate) {
   const page = document.querySelector('#mobile-page');
   const content = page.content.cloneNode(true);
@@ -36,6 +62,9 @@ function showVisitorPage(gate) {
   }
 
   const downloadStatus = content.querySelector('#download-status');
+  const hero = content.querySelector('.hero');
+  const firstShelf = content.querySelector('.shelf');
+  const downloadBar = content.querySelector('.fixed');
   let downloadStatusTimer;
   function clearDownloadStatus() {
     clearTimeout(downloadStatusTimer);
@@ -52,6 +81,7 @@ function showVisitorPage(gate) {
 
   gate.replaceWith(content);
   page.remove();
+  prioritizeFirstShelf(hero, firstShelf, downloadBar);
 }
 
 const gate = document.querySelector('#device-gate');
